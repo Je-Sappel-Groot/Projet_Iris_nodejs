@@ -1,0 +1,41 @@
+<!-- page pour modifier l'enseignant -->
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des enseignants</title>
+</head>
+<body>
+    <%- include('../partials/navbar'); %>
+ <h1>Modifier l'enseignant</h1>
+<form action="/enseignants/modifier/<%= enseignant._id %>" method="POST">
+    <div class="mb-3">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" class="form-control" id="nom" name="nom" value="<%= enseignant.nom %>" required required>
+            </div>
+
+            <div class="mb-3">
+                <label for="prenom" class="form-label">Prénom</label>
+                <input type="text" class="form-control" id="prenom" name="prenom" value="<%= enseignant.prenom %>" required required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" value="<%= enseignant.email %>" required required>
+            </div>
+
+            <div class="mb-3">
+                <label for="age" class="form-label">Âge</label>
+                <input type="number" class="form-control" id="age" name="age" value="<%= enseignant.age %>" required required>
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="number" class="form-control" id="phone" name="phone" value="<%= enseignant.phone %>" required required>
+            </div>
+
+    <button type="submit">Modifier</button>
+</form>
+<a href="/enseignants/liste">Retour à la liste</a>
+</body>
+</html>
